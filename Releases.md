@@ -4,9 +4,63 @@
 
 ## Versioning
 
-Semantic versioning. The plugin targets DSH `0.2.1-rc.3` and declares
-`engines.dsh = ">=0.2.1-rc.3 <0.3.0-0"`. Breaking DSH integrations may require a matching
+Semantic versioning. The plugin targets DSH `0.3.0-rc.1` and declares
+`engines.dsh = ">=0.3.0-rc.1 <0.4.0-0"`. Breaking DSH integrations may require a matching
 plugin release even when the plugin's own behavior is unchanged.
+
+## v1.2.1 — 2026-12-14
+
+- All user-visible product copy is now read live from the official client locale namespaces
+  (`settings.agentPreset`, `settings.permission`, `agent-team`, `chat`, `model`). The dialog
+  no longer carries its own copies as the primary source, and built-in preset copy keys are
+  derived from the preset id so future shipped modes resolve automatically.
+
+## v1.2.0 — 2026-12-14
+
+First release targeting DSH 0.3.
+
+### Features
+
+- The settings page now matches DSH 0.3's title/group/card layout instead of the old flat
+  row list.
+- Built-in mode and permission labels, and the mode menu descriptions, are read directly from
+  the host's `settings.agentPreset` and `settings.permission` dictionaries. Chat mode and its
+  description therefore appear with the same wording as DSH.
+- Model options now come from the 0.3 `modelController` catalog.
+
+### Fixes
+
+- DSH 0.3 compatibility: widened `engines.dsh`, adapted projection reads to
+  `getProjections`, and kept the native context-menu action working.
+
+Install:
+
+```sh
+dsh plugin --profile <profile> add dsh-workspace-settings@1.2.0
+```
+
+## v1.1.0 — 2026-11-16
+
+First release targeting DSH 0.2.2.
+
+### Features
+
+- The **Workspace settings** action is now a native workspace context-menu contribution through
+  `ctx.contextMenus`; native Rename/Delete/Open-in-folder and other plugins' rows are preserved
+  instead of being re-rendered by this plugin.
+- New per-workspace **Enable agent teamwork** switch. It is applied to blank root Sessions via
+  `agentTeams.setEnabled`, so new and reused blank Sessions inherit the workspace's choice.
+
+### Fixes
+
+- DSH 0.2.2 compatibility: the bundle now requires DSH `0.2.2-rc.3`, the old DOM menu
+  interception is gone, and the plugin re-registers in the updated profile.
+
+Install:
+
+```sh
+dsh plugin --profile <profile> add dsh-workspace-settings@1.1.0
+```
 
 ## v1.0.3 — 2026-11-06
 
